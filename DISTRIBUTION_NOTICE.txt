@@ -1,0 +1,15 @@
+OWCreator 1.0.0
+================
+
+OWCreator se publica y distribuye gratuitamente para todas las personas.
+No contiene anuncios, telemetría, compras integradas ni funciones de red.
+
+El código y la documentación originales de OWCreator se ofrecen bajo la
+WTFPL versión 2. Esta licencia no sustituye ni modifica las licencias de
+PySide6, Qt, Python, Lucide, Nuitka ni de otros componentes de terceros.
+
+El programa se entrega sin garantía. Conserva copias de tus proyectos y
+comprueba las exportaciones antes de incorporarlas a un proyecto mayor.
+
+Descarga oficial, código y documentación:
+https://github.com/vlzq/OWCreator

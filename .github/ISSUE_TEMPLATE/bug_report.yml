@@ -1,0 +1,78 @@
+name: Reportar un error
+description: Informa de un comportamiento incorrecto o una exportación inesperada.
+title: "[Error]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudar a mejorar OWCreator. No adjuntes ROMs ni recursos extraídos de juegos.
+  - type: input
+    id: version
+    attributes:
+      label: Versión de OWCreator
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Versión de Windows
+      placeholder: Windows 11 24H2 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: project_type
+    attributes:
+      label: Tipo de proyecto gráfico
+      options:
+        - NPC de 9 frames
+        - NPC de 12 frames
+        - Entrenador frontal
+        - Entrenador de espalda
+        - Sprite frontal o trasero
+        - Icono, overworld o huella
+        - Objeto de mapa
+        - Jugador Emerald completo
+        - Formato personalizado
+        - No aplica
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      description: Enumera las acciones exactas desde que abres el programa.
+      placeholder: |
+        1. Crear un proyecto...
+        2. Importar...
+        3. Pulsar...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Resultado observado
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Capturas o archivos propios
+      description: Arrastra únicamente material creado por ti y elimina rutas o datos personales.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: No he adjuntado ROMs ni recursos extraídos de videojuegos.
+          required: true
+        - label: He comprobado que el problema ocurre en la versión estable más reciente.
+          required: true

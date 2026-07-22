@@ -1,0 +1,20 @@
+COMPONENTES DE LA DISTRIBUCIÓN OWCREATOR 1.0.0
+==============================================
+
+Componente                         Versión    Uso
+---------------------------------  ---------  --------------------------------
+Código y documentación OWCreator  1.0.0      Aplicación principal
+Python                             3.13.14    Runtime de la aplicación
+PySide6                            6.10.3     Enlaces Python para Qt
+PySide6 Essentials                6.10.3     Qt Core, Gui y Widgets
+Shiboken6                          6.10.3     Runtime de los enlaces PySide
+Nuitka                             4.1.3      Compilador; runtime con excepción
+zstandard                         0.25.0     Compresión del ejecutable one-file
+Lucide Static                      1.24.0     Fuente de iconos de la interfaz
+Inno Setup                         6.7.3      Generación del instalador
+
+pytest y sus dependencias se usan únicamente durante el desarrollo y las
+pruebas; no forman parte del programa instalado.
+
+Los archivos completos de licencia se encuentran en la carpeta licenses.
+Consulta THIRD_PARTY_NOTICES.txt para procedencia y condiciones.

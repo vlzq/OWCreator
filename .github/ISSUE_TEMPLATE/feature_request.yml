@@ -1,0 +1,25 @@
+name: Sugerir una mejora
+description: Propón una función o cambio de flujo de trabajo.
+title: "[Propuesta]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: ¿Qué trabajo quieres facilitar?
+      description: Describe el problema del artista antes de explicar la solución.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+      description: Explica cómo debería comportarse y qué parte de la interfaz afectaría.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Ejemplos o referencias propias
+      description: No adjuntes ROMs ni recursos extraídos de juegos.

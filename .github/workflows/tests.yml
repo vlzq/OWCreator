@@ -1,0 +1,29 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements.txt
+      - name: Ejecutar pruebas
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest
+      - name: Ejecutar autoprueba
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python main.py --self-test

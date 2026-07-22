@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar un problema de seguridad
+    url: https://github.com/vlzq/OWCreator/security/advisories/new
+    about: Comunica vulnerabilidades de forma privada.
+  - name: Consultar la documentación
+    url: https://github.com/vlzq/OWCreator/wiki
+    about: Revisa la guía antes de abrir un reporte de uso.

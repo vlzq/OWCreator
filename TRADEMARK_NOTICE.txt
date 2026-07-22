@@ -1,0 +1,15 @@
+AVISO DE MARCAS Y PROYECTOS EXTERNOS
+===================================
+
+OWCreator es un proyecto independiente. No está afiliado, patrocinado ni
+aprobado por Nintendo, Game Freak, Creatures Inc., The Pokémon Company,
+The Pokémon Company International ni por los responsables de
+pokeemerald-expansion.
+
+Pokémon, Nintendo, Game Boy Advance y los demás nombres o marcas citados
+pertenecen a sus respectivos titulares. Se mencionan únicamente para
+describir compatibilidad y flujos de trabajo.
+
+OWCreator no incluye ROMs, sprites, música, mapas ni otros recursos
+extraídos de videojuegos. Cada usuario es responsable de utilizar
+materiales para los que tenga permiso.

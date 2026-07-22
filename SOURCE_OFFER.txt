@@ -1,0 +1,27 @@
+OFERTA DE CÓDIGO FUENTE CORRESPONDIENTE
+======================================
+
+OWCreator 1.0.0 para Windows x64 utiliza, sin modificaciones, PySide6,
+Shiboken6 y módulos de Qt 6.10.3 distribuidos bajo LGPL v3.
+
+El Release oficial ofrece, sin cargo y junto a los binarios, el archivo:
+
+  OWCreator-1.0.0-Fuentes-Correspondientes.zip
+
+Ese paquete contiene los archivos fuente oficiales de PySide6/Shiboken y
+Qt utilizados para producir la distribución, sus sumas SHA-256 y las
+instrucciones necesarias para volver a compilar OWCreator con versiones
+modificadas de esas bibliotecas.
+
+La misma información permanecerá publicada en:
+https://github.com/vlzq/OWCreator/releases/tag/v1.0.0
+
+Si el enlace dejara de estar disponible, puede solicitarse una copia sin
+cargo mediante un reporte en:
+https://github.com/vlzq/OWCreator/issues
+
+Esta oferta se mantendrá como mínimo hasta el 22 de julio de 2029.
+
+La licencia LGPL permite estudiar, modificar y sustituir las bibliotecas
+cubiertas. OWCreator no impone ninguna restricción adicional a la
+ingeniería inversa realizada para depurar esas modificaciones.

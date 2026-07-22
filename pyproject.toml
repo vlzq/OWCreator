@@ -1,0 +1,48 @@
+[project]
+name = "owcreator"
+version = "1.0.0"
+description = "Editor PySide6 de gráficos indexados para Game Boy Advance"
+readme = "README.md"
+license = "WTFPL"
+license-files = ["LICENSE", "COPYING.WTFPL"]
+authors = [{ name = "Veloria" }]
+requires-python = ">=3.13,<3.14"
+dependencies = ["PySide6==6.10.3"]
+
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Win32 (MS Windows)",
+  "Intended Audience :: End Users/Desktop",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Graphics :: Editors :: Raster-Based",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.2"]
+
+[project.scripts]
+owcreator = "owcreator.app:main"
+
+[project.urls]
+Homepage = "https://github.com/vlzq/OWCreator"
+Documentation = "https://github.com/vlzq/OWCreator/wiki"
+Issues = "https://github.com/vlzq/OWCreator/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.pyside6-project]
+files = [
+  "main.py",
+  "owcreator/__init__.py",
+  "owcreator/__main__.py",
+  "owcreator/app.py",
+  "owcreator/model.py",
+  "owcreator/project_io.py",
+  "owcreator/image_io.py",
+  "owcreator/translations.py",
+  "owcreator/validation.py",
+  "owcreator/ui.py",
+  "owcreator/widgets.py",
+]

@@ -1,0 +1,55 @@
+AVISOS DE COMPONENTES DE TERCEROS
+================================
+
+OWCreator contiene o se construye con componentes de terceros. La WTFPL
+del proyecto no se aplica a esos componentes.
+
+1. Python 3.13.14
+   Python Software Foundation License Version 2 y avisos asociados.
+   https://www.python.org/
+   Licencia: licenses/PYTHON-3.13.txt
+
+2. PySide6, PySide6 Essentials y Shiboken6 6.10.3
+   Disponibles bajo LGPL-3.0-only, GPL-2.0-only, GPL-3.0-only o licencia
+   comercial de Qt. Esta distribución elige LGPL-3.0-only.
+   https://doc.qt.io/qtforpython-6/
+   Licencias: licenses/LGPL-3.0.txt y licenses/GPL-3.0.txt
+
+3. Qt 6.10.3 (módulos requeridos por Qt Core, Gui y Widgets)
+   Distribuido conforme a LGPL v3. Qt contiene componentes de terceros
+   identificados en sus propias fuentes y avisos.
+   https://www.qt.io/licensing/open-source-lgpl-obligations
+   Fuentes exactas: paquete Fuentes-Correspondientes del Release.
+
+4. Nuitka 4.1.3
+   El compilador está bajo AGPL v3. El código runtime incorporado en el
+   ejecutable está cubierto por la Nuitka Runtime Library Exception 1.0,
+   que permite distribuir el resultado bajo términos elegidos por el autor.
+   https://nuitka.net/
+   Licencias: licenses/NUITKA-AGPL-3.0.txt,
+   licenses/NUITKA-RUNTIME-EXCEPTION.txt y licenses/NUITKA-NOTICE.txt
+
+5. python-zstandard 0.25.0
+   BSD de 3 cláusulas.
+   https://github.com/indygreg/python-zstandard
+   Licencia: licenses/ZSTANDARD-BSD-3-CLAUSE.txt
+
+6. Lucide Static 1.24.0
+   Licencia ISC; ciertos iconos derivados de Feather conservan además su
+   aviso MIT. Copyright (c) Lucide Contributors y Feather Contributors.
+   https://lucide.dev/
+   Licencia: licenses/LUCIDE-ISC-MIT.txt
+
+7. Inno Setup 6.7.3
+   Se utiliza para construir el instalador de Windows. Sus condiciones
+   permiten aplicaciones comerciales y redistribución bajo los términos
+   incluidos por su autor.
+   https://jrsoftware.org/isinfo.php
+   Licencia: licenses/INNO-SETUP.txt
+
+8. Microsoft Visual C++ Runtime
+   Algunos binarios de Qt/PySide y la aplicación compilada pueden incluir
+   bibliotecas redistribuibles de Microsoft Visual C++. Se redistribuyen
+   conforme a los términos de Microsoft Visual Studio aplicables.
+
+No se incluyen recursos extraídos de Pokémon ni de otros videojuegos.

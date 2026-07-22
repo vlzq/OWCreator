@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía completa de OWCreator 1.0.0, editor portable de gráficos Pokémon para Game Boy Advance.">
+  <title>Guía completa de OWCreator 1.0.0</title>
+  <link rel="icon" href="images/ow-creator.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero" id="inicio">
+    <div class="wrap hero__content">
+      <div class="brand">
+        <img src="images/ow-creator.png" width="80" height="80" alt="Logotipo de OWCreator">
+        <div>
+          <p class="eyebrow">Manual completo · versión estable</p>
+          <h1>OWCreator</h1>
+        </div>
+      </div>
+      <p class="hero__lead">Guía práctica para dibujar, organizar, animar, validar y exportar gráficos compatibles con proyectos de Pokémon para Game Boy Advance.</p>
+      <div class="hero__meta">
+        <span>Versión 1.0.0</span>
+        <span>Windows 11 · x64</span>
+        <span>Guía sin conexión</span>
+        <span>Actualizada: julio de 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout wrap">
+    <aside class="toc" aria-label="Índice de la guía">
+      <p class="toc__title">Contenido</p>
+      <a href="#sobre">Sobre el proyecto</a>
+      <a href="#empezar">1. Empezar</a>
+      <a href="#interfaz">2. Interfaz</a>
+      <a href="#tipos">3. Tipos de proyecto</a>
+      <a href="#jugador">4. Jugador Emerald</a>
+      <a href="#herramientas">5. Herramientas</a>
+      <a href="#seleccion">6. Selección y anclas</a>
+      <a href="#paletas">7. Paletas</a>
+      <a href="#frames">8. Frames y animación</a>
+      <a href="#importar">9. Importar imágenes</a>
+      <a href="#referencias">10. Referencias</a>
+      <a href="#guardar">11. Guardar proyectos</a>
+      <a href="#exportar">12. Exportar</a>
+      <a href="#validar">13. Validador</a>
+      <a href="#personalizar">14. Interfaz e idiomas</a>
+      <a href="#atajos">15. Atajos</a>
+      <a href="#flujos">16. Flujos recomendados</a>
+      <a href="#expansion">17. pokeemerald-expansion</a>
+      <a href="#compilar">18. Compilar</a>
+      <a href="#auditoria">19. Código y privacidad</a>
+      <a href="#limites">20. Límites y Linux</a>
+      <a href="#problemas">21. Solución de problemas</a>
+      <a href="#faq">22. Preguntas frecuentes</a>
+      <a href="#licencias">23. Licencias</a>
+      <p class="toc__note">Puedes imprimir esta página o guardarla como PDF desde tu navegador. No necesita Internet.</p>
+    </aside>
+
+    <main>
+      <section id="sobre" class="section section--intro section--disclaimer">
+        <div class="section__number">!</div>
+        <div>
+          <p class="kicker">Una nota honesta</p>
+          <h2>Sobre cómo nació OWCreator</h2>
+          <p>OWCreator se construyó con ayuda de inteligencia artificial y mediante un proceso de 100 % <em>vibe coding</em>. Lo hice para resolver mis propias necesidades al trabajar con gráficos para hackroms de Pokémon. Como podía ahorrarle tiempo a más gente, decidí compartirlo.</p>
+          <p>No intento presentarlo como un desarrollo tradicional ni ocultar su origen. Es una herramienta pequeña, práctica y centrada en artistas. Las sugerencias, los reportes de errores y las críticas técnicas concretas son bienvenidos.</p>
+          <div class="disclaimer-note">
+            <p>Si no te gusta que se haya utilizado IA, es totalmente válido no usar el programa. Lo que no resulta útil son las descalificaciones basadas únicamente en ese hecho: prefiero dedicar el tiempo a corregir fallos y mejorar el flujo de trabajo.</p>
+          </div>
+          <div class="release-note">
+            <strong>Versión estable 1.0.0.</strong> Aun así, guarda copias de tus proyectos importantes y comprueba los PNG y las paletas antes de incorporarlos a una ROM.
+          </div>
+        </div>
+      </section>
+
+      <section id="empezar" class="section">
+        <div class="section__heading"><div class="section__number">01</div><div>
+          <p class="kicker">Primeros cinco minutos</p>
+          <h2>Empezar: instalador o versión portable</h2>
+          <p>Puedes instalar OWCreator con <code>OWCreator-1.0.0-Setup-x64.exe</code> o usarlo de forma portable abriendo <code>OWCreator.exe</code>. Las dos opciones contienen el mismo editor y funcionan sin instalar Python, Qt ni runtimes adicionales.</p>
+        </div></div>
+        <ol class="steps">
+          <li><span>1</span><p>Ejecuta el instalador para añadir desinstalador, accesos directos y asociación opcional de proyectos <code>.owc</code>; si prefieres no instalar, abre directamente el EXE portable. Si Windows muestra SmartScreen, continúa solo si obtuviste el archivo de una fuente de confianza.</p></li>
+          <li><span>2</span><p>Ve a <strong>Archivo → Nuevo</strong> y elige el tipo de gráfico. El tamaño, la cantidad de frames y la disposición se preparan automáticamente.</p></li>
+          <li><span>3</span><p>Dibuja o importa una imagen. Guarda pronto el proyecto como <code>.owc</code> con <kbd>Ctrl</kbd>+<kbd>S</kbd>.</p></li>
+          <li><span>4</span><p>Revisa la animación, pulsa <kbd>F7</kbd> y exporta. El validador también se ejecuta antes de cada exportación.</p></li>
+        </ol>
+        <div class="notice"><span class="notice__icon">i</span><p>No existe autosave en esta versión. El asterisco de la barra de título indica que hay cambios sin guardar.</p></div>
+      </section>
+
+      <section id="interfaz" class="section">
+        <div class="section__heading"><div class="section__number">02</div><div>
+          <p class="kicker">Orientación</p>
+          <h2>Las áreas principales de la interfaz</h2>
+          <p>La disposición cambia según el tipo de proyecto. Los gráficos estáticos no necesitan una línea de tiempo; el jugador completo añade una fila de pestañas.</p>
+        </div></div>
+        <figure class="shot shot--annotated">
+          <div class="shot__canvas">
+            <img src="images/interfaz-qt.png" alt="Nueva interfaz Qt de OWCreator con un proyecto NPC de doce frames.">
+            <span class="pin pin--1">1</span><span class="pin pin--2">2</span><span class="pin pin--3">3</span><span class="pin pin--4">4</span><span class="pin pin--5">5</span>
+          </div>
+          <figcaption>Proyecto NPC no simétrico: doce frames, cuatro vistas previas y paleta GBA.</figcaption>
+        </figure>
+        <div class="legend">
+          <article><span>1</span><div><h3>Barra superior</h3><p>Acceso directo a importar, exportar, validar y agregar referencias; el menú conserva el resto de comandos.</p></div></article>
+          <article><span>2</span><div><h3>Herramientas</h3><p>Edición de píxeles, selección, ancla, espejo, centrado y referencias.</p></div></article>
+          <article><span>3</span><div><h3>Lienzo</h3><p>El frame activo ampliado. La cuadrícula se adapta al zoom.</p></div></article>
+          <article><span>4</span><div><h3>Panel derecho</h3><p>Paleta, transparencia visual, cuadrícula, onion skin y vistas previas.</p></div></article>
+          <article><span>5</span><div><h3>Línea de tiempo</h3><p>Miniaturas, nombre de movimiento, reproducción y controles de frames.</p></div></article>
+        </div>
+      </section>
+
+      <section id="tipos" class="section">
+        <div class="section__heading"><div class="section__number">03</div><div>
+          <p class="kicker">El preset correcto evita trabajo</p>
+          <h2>Tipos de proyecto incluidos</h2>
+          <p>Los presets fijos impiden agregar o eliminar frames por accidente. Los objetos de mapa y lienzos personalizados permiten cambiar la cantidad.</p>
+        </div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Tipo</th><th>Frame</th><th>Cantidad</th><th>Hoja</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td>NPC simétrico</td><td>16×32</td><td>9</td><td>Horizontal</td><td>Caminar en cuatro direcciones; la derecha se genera visualmente al espejear la izquierda.</td></tr>
+            <tr><td>NPC no simétrico</td><td>16×32</td><td>12</td><td>Horizontal</td><td>Incluye frames derechos independientes para ropa, peinados o accesorios asimétricos.</td></tr>
+            <tr><td>Entrenador frontal</td><td>64×64</td><td>1</td><td>Horizontal</td><td>Sprite estático del entrenador en combate.</td></tr>
+            <tr><td>Entrenador de espalda</td><td>64×64</td><td>4</td><td>Vertical</td><td>Animación de espalda al lanzar la Poké Ball.</td></tr>
+            <tr><td>Pokémon frontal</td><td>64×64</td><td>2</td><td>Vertical</td><td>Dos poses para animación frontal.</td></tr>
+            <tr><td>Pokémon de espalda</td><td>64×64</td><td>1</td><td>Horizontal</td><td>Vista trasera estática.</td></tr>
+            <tr><td>Icono Pokémon</td><td>32×32</td><td>2</td><td>Vertical</td><td>Dos frames del icono usado en menús.</td></tr>
+            <tr><td>Pokémon overworld</td><td>32×32</td><td>6</td><td>Horizontal</td><td>Frames del Pokémon visible en el mapa.</td></tr>
+            <tr><td>Huella Pokémon</td><td>16×16</td><td>1</td><td>Horizontal</td><td>Huella monocroma o de pocos colores.</td></tr>
+            <tr><td>Objeto de mapa</td><td>16×16</td><td>Libre</td><td>Horizontal</td><td>Objetos estáticos o secuencias personalizadas.</td></tr>
+            <tr><td>Jugador Emerald</td><td>16×32 / 32×32</td><td>88 en 10 hojas</td><td>Mixta</td><td>Paquete completo de Brendan.</td></tr>
+            <tr><td>Personalizado</td><td>16×16, 16×32, 32×32 o 64×64</td><td>Libre</td><td>Horizontal</td><td>Trabajo experimental o recursos que no encajan en un preset.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="tip"><p class="tip__label">Regla práctica</p><p>Si el lado derecho del personaje no es una copia exacta del izquierdo, usa siempre el NPC de 12 frames. El espejo sirve para ahorrar una base, pero después puedes corregir cada frame derecho.</p></div>
+      </section>
+
+      <section id="jugador" class="section">
+        <div class="section__heading"><div class="section__number">04</div><div>
+          <p class="kicker">Proyecto especial</p>
+          <h2>OW completo del jugador de Emerald</h2>
+          <p>Brendan se edita como un solo proyecto <code>.owc</code>. Cada pestaña es una hoja independiente, pero las paletas y el guardado forman parte del mismo archivo.</p>
+        </div></div>
+        <figure class="shot shot--small"><img src="images/jugador-pestanas-qt.png" alt="Fila horizontal con las diez hojas del jugador."><figcaption>La fila situada sobre el lienzo presenta las diez hojas del jugador; cada cambio actualiza el lienzo, la paleta, la línea de tiempo y la vista previa.</figcaption></figure>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Pestaña</th><th>Frame</th><th>Frames</th><th>Archivo exportado</th></tr></thead>
+          <tbody>
+            <tr><td>Caminar</td><td>16×32</td><td>9</td><td><code>walking.png</code></td></tr>
+            <tr><td>Correr</td><td>16×32</td><td>9</td><td><code>running.png</code></td></tr>
+            <tr><td>Bici Mach</td><td>32×32</td><td>9</td><td><code>mach_bike.png</code></td></tr>
+            <tr><td>Bici Acro</td><td>32×32</td><td>27</td><td><code>acro_bike.png</code></td></tr>
+            <tr><td>Surf</td><td>32×32</td><td>6</td><td><code>surfing.png</code></td></tr>
+            <tr><td>Bajo el agua</td><td>32×32</td><td>4</td><td><code>underwater.png</code></td></tr>
+            <tr><td>Movimiento de campo</td><td>32×32</td><td>5</td><td><code>field_move.png</code></td></tr>
+            <tr><td>Pesca</td><td>32×32</td><td>12</td><td><code>fishing.png</code></td></tr>
+            <tr><td>Regar</td><td>32×32</td><td>6</td><td><code>watering.png</code></td></tr>
+            <tr><td>Decorar</td><td>16×32</td><td>1</td><td><code>decorating.png</code></td></tr>
+          </tbody>
+        </table></div>
+        <h3>Tres bancos de paleta</h3>
+        <p>El proyecto del jugador muestra botones <strong>Normal</strong>, <strong>Reflejo</strong> y <strong>Agua</strong>. Normal se usa en la mayoría de hojas; Agua se activa automáticamente en la pestaña submarina; Reflejo se exporta como una paleta adicional. Cambiar un banco no duplica píxeles: cambia la interpretación de sus índices.</p>
+        <div class="notice"><span class="notice__icon">!</span><p>No cambies el significado de los índices entre bancos. Si la piel está en el índice 6 en la paleta normal, conserva la piel en el índice 6 en reflejo y agua.</p></div>
+      </section>
+
+      <section id="herramientas" class="section">
+        <div class="section__heading"><div class="section__number">05</div><div>
+          <p class="kicker">Dibujo pixel a pixel</p>
+          <h2>Herramientas de edición</h2>
+          <p>Los botones muestran un icono Lucide y su atajo. Las operaciones que cambian el dibujo se pueden deshacer.</p>
+        </div></div>
+        <div class="cards">
+          <article><h3>Lápiz · B</h3><p>Pinta un píxel con el color seleccionado. Arrastra para dibujar una línea continua.</p></article>
+          <article><h3>Borrar · E</h3><p>Asigna el índice 0. En PNG ese índice se exporta transparente.</p></article>
+          <article><h3>Relleno · F</h3><p>Reemplaza una zona contigua del mismo índice por el color actual.</p></article>
+          <article><h3>Gotero · I</h3><p>Toma del lienzo el índice de color que ya usa un píxel.</p></article>
+          <article><h3>Varita · W</h3><p>Selecciona una región contigua del mismo color. Mayús suma y Ctrl resta.</p></article>
+          <article><h3>Ancla · A</h3><p>Marca la posición de los pies o punto de apoyo del frame.</p></article>
+          <article><h3>Espejo · H</h3><p>Voltea horizontalmente el frame actual en ese momento.</p></article>
+          <article><h3>Centrar H / V</h3><p>Centra la selección. Si no existe selección, toma todo el contenido visible.</p></article>
+        </div>
+        <p>El zoom se controla con los botones de lupa o con <kbd>+</kbd> y <kbd>−</kbd>. El zoom no altera el PNG; solo cambia cómo se ve el lienzo.</p>
+      </section>
+
+      <section id="seleccion" class="section">
+        <div class="section__heading"><div class="section__number">06</div><div>
+          <p class="kicker">Colocación precisa</p>
+          <h2>Selecciones, centrado y anclas</h2>
+          <p>Las selecciones permiten mover una pieza sin desplazar el resto del frame. Las anclas hacen coherente el contacto con el suelo entre poses.</p>
+        </div></div>
+        <ol class="steps">
+          <li><span>1</span><p>Usa <strong>Varita</strong> sobre una zona o <kbd>Ctrl</kbd>+<kbd>A</kbd> para seleccionar todo el contenido distinto del índice 0.</p></li>
+          <li><span>2</span><p>Mueve un píxel con las flechas. Usa <kbd>Mayús</kbd>+flecha para saltar 8 píxeles.</p></li>
+          <li><span>3</span><p>Centra desde los botones H/V o desde <strong>Selección</strong>. Pulsa <kbd>Supr</kbd> para borrar lo seleccionado y <kbd>Esc</kbd> para soltarlo.</p></li>
+          <li><span>4</span><p>Con <strong>Ancla</strong>, haz clic donde apoyan los pies. El comando <strong>Alinear pies</strong> ajusta el contenido de todos los frames de la hoja a su propia ancla.</p></li>
+        </ol>
+        <p>La cruz roja del lienzo y el validador ayudan a encontrar saltos verticales. Alinear mueve los píxeles completos del frame, así que conviene revisar bordes después de la operación.</p>
+      </section>
+
+      <section id="paletas" class="section">
+        <div class="section__heading"><div class="section__number">07</div><div>
+          <p class="kicker">Color indexado para GBA</p>
+          <h2>Paleta, índice 0 y formatos</h2>
+          <p>Cada píxel guarda un número de paleta, no un RGB independiente. OWCreator limita la paleta a 16 entradas y cuantiza cada color a la precisión BGR555 de Game Boy Advance.</p>
+        </div></div>
+        <h3>Editar colores</h3>
+        <p>Selecciona una casilla y pulsa <strong>Editar color seleccionado</strong>, o haz doble clic en la casilla. El color 0 también se edita así; no tiene un botón separado. El verde es solo su valor inicial.</p>
+        <h3>Transparencia del índice 0</h3>
+        <p>El botón <strong>Índice 0 transparente</strong> alterna entre ver el color real y un patrón de transparencia mientras trabajas. Es una preferencia visual guardada en el proyecto. En los PNG exportados, el índice 0 siempre lleva alfa transparente, incluso si lo estabas viendo verde.</p>
+        <h3>Importar y exportar paletas</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Formato</th><th>Importar</th><th>Exportar</th><th>Notas</th></tr></thead>
+          <tbody>
+            <tr><td><code>.pal</code></td><td>Sí</td><td>Sí</td><td>32 bytes BGR555: 16 colores de 2 bytes.</td></tr>
+            <tr><td>PNG</td><td>Sí</td><td>Como imagen/hoja</td><td>Extrae los colores realmente utilizados.</td></tr>
+            <tr><td><code>.ase</code></td><td>Sí</td><td>No</td><td>Admite bloques modernos e históricos de Aseprite.</td></tr>
+            <tr><td><code>.aseprite</code></td><td>Sí</td><td>No</td><td>Conserva el orden cuando es posible y mueve la transparencia al índice 0.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Al aplicar otra paleta, el programa remapea los píxeles al color visible más próximo. Si una imagen tiene más de 15 colores visibles, la reducción intenta conservar detalles minoritarios además de los tonos dominantes. Revisa siempre piel, ojos y accesorios después de reducir.</p>
+      </section>
+
+      <section id="frames" class="section">
+        <div class="section__heading"><div class="section__number">08</div><div>
+          <p class="kicker">Tiempo y movimiento</p>
+          <h2>Frames, nombres y vistas previas</h2>
+          <p>La miniatura seleccionada es el frame que se edita. Debajo aparece su movimiento: quieto, paso A, paso B o el nombre específico de la hoja.</p>
+        </div></div>
+        <ul class="plain-list">
+          <li><strong>Reproducir:</strong> botón triangular o <kbd>Espacio</kbd>.</li>
+          <li><strong>Agregar, duplicar y eliminar:</strong> disponibles solo en proyectos de cantidad libre; los presets protegen su número de frames.</li>
+          <li><strong>Onion skin:</strong> muestra el frame anterior como ayuda de dibujo; se activa con <kbd>O</kbd>.</li>
+          <li><strong>Vista previa:</strong> reproduce arriba, abajo, izquierda y derecha simultáneamente cuando el tipo tiene direcciones.</li>
+          <li><strong>NPC de 9 frames:</strong> la derecha se previsualiza espejando la izquierda; no crea píxeles nuevos.</li>
+          <li><strong>NPC de 12 frames:</strong> la derecha usa sus tres frames propios.</li>
+          <li><strong>Bici Acro y pesca:</strong> sus secuencias especiales conservan nombres propios en la línea de tiempo y se reproducen en orden.</li>
+        </ul>
+        <p>El comando Espejo sí modifica el frame actual. La inversión automática de la vista previa de un NPC simétrico no lo modifica.</p>
+      </section>
+
+      <section id="importar" class="section">
+        <div class="section__heading"><div class="section__number">09</div><div>
+          <p class="kicker">De una hoja al proyecto</p>
+          <h2>Importar imágenes completas o frame por frame</h2>
+          <p>Puedes importar sin cerrar el proyecto. Hay dos rutas distintas para evitar reemplazar más contenido del deseado.</p>
+        </div></div>
+        <div class="split">
+          <div><h3>Importar en el frame seleccionado · Ctrl+I</h3><p>Solo reemplaza el frame activo. Conserva los demás frames, su orden y su movimiento. Si la imagen es mayor que el lienzo, aparece el selector de regiones.</p></div>
+          <div><h3>Importar hoja o varios frames · Ctrl+Mayús+I</h3><p>Si las dimensiones coinciden exactamente con la hoja activa, se divide automáticamente. Si no coinciden, puedes seleccionar objetos o celdas.</p></div>
+        </div>
+        <figure class="shot"><img src="images/selector-regiones-qt.png" alt="Selector de regiones de la interfaz Qt con marco cian muy visible."><figcaption>El área iluminada coincide exactamente con lo que se importará; la zona exterior se oscurece para evitar ambigüedades.</figcaption></figure>
+        <h3>Cómo usar el selector</h3>
+        <ol class="steps">
+          <li><span>1</span><p>La detección automática busca objetos separados del fondo y propone rectángulos.</p></li>
+          <li><span>2</span><p>Si la imagen es una cuadrícula exacta del tamaño del frame activo, cada celda se propone automáticamente.</p></li>
+          <li><span>3</span><p>Arrastra directamente sobre la imagen si quieres definir otra región manual.</p></li>
+          <li><span>4</span><p>Al importar varios objetos, marca los que necesites y asigna ahí mismo el frame de destino y su movimiento.</p></li>
+        </ol>
+        <p>En la lista de varias regiones, cada casilla decide si ese objeto se importa. Puedes conservar el orden automático o dirigir cada región a un frame concreto; también puedes añadir, reemplazar o eliminar rectángulos manuales.</p>
+        <figure class="shot"><img src="images/importar-regiones-qt.png" alt="Selector múltiple con regiones, frame de destino y movimiento."><figcaption>El selector múltiple reúne detección, recorte manual, destino y movimiento antes de modificar el proyecto.</figcaption></figure>
+        <div class="tip"><p class="tip__label">Paleta de la imagen</p><p>Al importar, la paleta visible se reconstruye con colores de ese PNG, se cuantiza para GBA y conserva el color 0 elegido por el usuario.</p></div>
+      </section>
+
+      <section id="referencias" class="section">
+        <div class="section__heading"><div class="section__number">10</div><div>
+          <p class="kicker">Inspiración sin salir del editor</p>
+          <h2>Ventanas de referencia recortables</h2>
+          <p>Agrega referencias con <strong>Ref.</strong>, <strong>Archivo → Agregar imagen de referencia</strong> o <kbd>Ctrl</kbd>+<kbd>R</kbd>. Acepta PNG, JPEG y BMP.</p>
+        </div></div>
+        <figure class="shot"><img src="images/recorte-referencia-qt.png" alt="Recortador de referencias con borde cian y exterior oscurecido."><figcaption>El exterior oscurecido se descarta. El marco cian y la línea blanca discontinua señalan el área exacta.</figcaption></figure>
+        <ol class="steps">
+          <li><span>1</span><p>Arrastra sobre la imagen para definir la zona visible. El marco cian hace clara la selección.</p></li>
+          <li><span>2</span><p>Usa <strong>Mostrar imagen completa</strong> si prefieres restaurar todo el archivo.</p></li>
+          <li><span>3</span><p>Pulsa <strong>Crear referencia</strong> o <kbd>Enter</kbd>. <kbd>Esc</kbd> cancela.</p></li>
+          <li><span>4</span><p>En el editor, arrastra el título para moverla, el borde para redimensionarla y la X para cerrarla.</p></li>
+        </ol>
+        <figure class="shot"><img src="images/referencia-editor-qt.png" alt="Ventana de referencia flotando sobre el lienzo Qt."><figcaption>Las referencias flotan directamente sobre el lienzo: puedes moverlas por toda su superficie y redimensionarlas sin crear columnas o paneles adicionales.</figcaption></figure>
+        <p>No hay un límite fijo de referencias. Son ayudas temporales de la sesión: no se incrustan en el <code>.owc</code> ni aparecen en ninguna exportación.</p>
+      </section>
+
+      <section id="guardar" class="section">
+        <div class="section__heading"><div class="section__number">11</div><div>
+          <p class="kicker">Trabajo editable</p>
+          <h2>Guardar y abrir proyectos .owc</h2>
+          <p><code>.owc</code> conserva frames, nombres de movimiento, anclas, paletas, banco activo, pestañas del jugador y preferencia visual de transparencia.</p>
+        </div></div>
+        <ul class="plain-list">
+          <li><kbd>Ctrl</kbd>+<kbd>S</kbd> guarda; <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>S</kbd> guarda con otro nombre.</li>
+          <li><kbd>Ctrl</kbd>+<kbd>O</kbd> abre un <code>.owc</code> o una imagen PNG.</li>
+          <li>También puedes arrastrar un <code>.owc</code> o PNG a la ventana, o pasarlo como argumento al EXE.</li>
+          <li>La versión actual escribe proyectos v6 y abre proyectos v1 a v5.</li>
+          <li>Las referencias no se guardan. Las preferencias globales de interfaz tampoco se consideran parte del arte.</li>
+        </ul>
+        <div class="notice"><span class="notice__icon">i</span><p>El PNG es un resultado final, no sustituye al proyecto. Conserva el <code>.owc</code> si quieres seguir editando frames, roles y paletas.</p></div>
+      </section>
+
+      <section id="exportar" class="section">
+        <div class="section__heading"><div class="section__number">12</div><div>
+          <p class="kicker">Resultados listos para integrar</p>
+          <h2>Opciones de exportación</h2>
+          <p>Todas las exportaciones pasan primero por el validador. Los errores detienen el proceso; las advertencias permiten decidir.</p>
+        </div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Opción</th><th>Resultado</th><th>Cuándo usarla</th></tr></thead>
+          <tbody>
+            <tr><td>Frame seleccionado PNG</td><td>Un PNG del tamaño del frame</td><td>Pruebas, retoques externos o recursos estáticos.</td></tr>
+            <tr><td>Hoja completa PNG</td><td>Todos los frames en la disposición del preset</td><td>Archivo principal para integrar al proyecto.</td></tr>
+            <tr><td>Cada frame a una carpeta</td><td>PNG separados con nombres como <code>down_idle.png</code></td><td>Revisión, montaje manual o flujo por archivos.</td></tr>
+            <tr><td>Paquete completo</td><td>Una hoja por pestaña y sus paletas</td><td>Especialmente útil para el proyecto completo de Brendan.</td></tr>
+            <tr><td>Frame GBA 4bpp</td><td>Tiles binarios de 4 bits por píxel</td><td>Integración de bajo nivel; el ancho y alto deben ser múltiplos de 8.</td></tr>
+            <tr><td>Paleta GBA .pal</td><td>32 bytes BGR555</td><td>Paleta binaria lista para herramientas de GBA.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Paquete del jugador</h3>
+        <p>Al elegir una carpeta raíz, el programa crea una estructura fusionable con <code>pokeemerald-expansion</code>:</p>
+        <pre><code>graphics/
+└── object_events/
+    ├── pics/people/brendan/
+    │   ├── walking.png
+    │   ├── running.png
+    │   ├── mach_bike.png
+    │   ├── acro_bike.png
+    │   ├── surfing.png
+    │   ├── underwater.png
+    │   ├── field_move.png
+    │   ├── fishing.png
+    │   ├── watering.png
+    │   └── decorating.png
+    └── palettes/
+        ├── brendan.pal
+        ├── brendan_reflection.pal
+        └── player_underwater.pal</code></pre>
+      </section>
+
+      <section id="validar" class="section">
+        <div class="section__heading"><div class="section__number">13</div><div>
+          <p class="kicker">Última revisión</p>
+          <h2>Validador previo a exportar</h2>
+          <p>Ábrelo desde <strong>Archivo → Validar proyecto antes de exportar</strong> o con <kbd>F7</kbd>.</p>
+        </div></div>
+        <figure class="shot shot--small"><img src="images/validador-qt.png" alt="Panel de diagnóstico de la nueva interfaz."><figcaption>El panel se actualiza mientras trabajas; F7 abre el informe completo antes de exportar.</figcaption></figure>
+        <p>Comprueba:</p>
+        <ul class="plain-list columns">
+          <li>dimensiones de cada hoja;</li><li>cantidad esperada de frames;</li><li>roles de dirección en NPC;</li><li>las diez hojas del jugador;</li><li>cantidad de colores;</li><li>índices fuera de la paleta;</li><li>precisión GBA de 15 bits;</li><li>frames vacíos;</li><li>frames duplicados;</li><li>anclas ausentes o desalineadas.</li>
+        </ul>
+        <p><strong>Errores:</strong> bloquean. <strong>Advertencias:</strong> muestran un diálogo para continuar o cancelar. Un frame vacío puede ser intencional durante el trabajo, pero conviene resolverlo antes del paquete final.</p>
+      </section>
+
+      <section id="personalizar" class="section">
+        <div class="section__heading"><div class="section__number">14</div><div>
+          <p class="kicker">Haz sitio para el dibujo</p>
+          <h2>Ocultar paneles y cambiar idioma</h2>
+          <p>Desde <strong>Ver</strong> puedes activar o desactivar barra superior, herramientas, paleta, vista previa, diagnóstico, barra de frames y estado. El lienzo ocupa automáticamente el espacio liberado.</p>
+        </div></div>
+        <p>El menú <strong>Idioma</strong> cambia inmediatamente entre Español, English, Português (Brasil) e Italiano. Español es el idioma inicial. Los nombres técnicos de archivos de exportación no cambian, porque forman parte de la compatibilidad del proyecto.</p>
+        <p>La cuadrícula (<kbd>G</kbd>), onion skin (<kbd>O</kbd>), reproducción (<kbd>Espacio</kbd>) y transparencia visual del índice 0 también aparecen en <strong>Ver</strong>.</p>
+      </section>
+
+      <section id="atajos" class="section">
+        <div class="section__heading"><div class="section__number">15</div><div>
+          <p class="kicker">Referencia rápida</p>
+          <h2>Atajos de teclado</h2>
+        </div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Atajo</th><th>Acción</th><th>Atajo</th><th>Acción</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>B</kbd></td><td>Lápiz</td><td><kbd>E</kbd></td><td>Borrador</td></tr>
+            <tr><td><kbd>F</kbd></td><td>Relleno</td><td><kbd>I</kbd></td><td>Gotero</td></tr>
+            <tr><td><kbd>W</kbd></td><td>Varita</td><td><kbd>A</kbd></td><td>Ancla</td></tr>
+            <tr><td><kbd>H</kbd></td><td>Espejo horizontal</td><td><kbd>G</kbd></td><td>Cuadrícula</td></tr>
+            <tr><td><kbd>O</kbd></td><td>Onion skin</td><td><kbd>Espacio</kbd></td><td>Reproducir / pausar</td></tr>
+            <tr><td><kbd>+</kbd> / <kbd>−</kbd></td><td>Zoom</td><td><kbd>F7</kbd></td><td>Validar</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Nuevo proyecto / preset</td><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Abrir</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Guardar</td><td><kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>S</kbd></td><td>Guardar como</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Importar en frame</td><td><kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>I</kbd></td><td>Importar hoja o regiones</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Exportar frame PNG</td><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Agregar referencia</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Seleccionar contenido</td><td><kbd>F7</kbd></td><td>Validar para GBA</td></tr>
+            <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Deshacer</td><td><kbd>Ctrl</kbd>+<kbd>Y</kbd> / <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>Z</kbd></td><td>Rehacer</td></tr>
+            <tr><td>Flechas</td><td>Mover selección 1 px</td><td><kbd>Mayús</kbd>+flechas</td><td>Mover selección 8 px</td></tr>
+            <tr><td><kbd>Supr</kbd></td><td>Borrar selección</td><td><kbd>Esc</kbd></td><td>Quitar selección / cancelar diálogo</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="flujos" class="section">
+        <div class="section__heading"><div class="section__number">16</div><div>
+          <p class="kicker">Métodos que suelen funcionar</p>
+          <h2>Flujos de trabajo recomendados</h2>
+        </div></div>
+        <div class="workflow">
+          <article><h3>NPC simétrico de 9 frames</h3><ol><li>Crea el preset de 9 frames.</li><li>Dibuja las tres poses quietas.</li><li>Completa paso A/B para abajo, arriba e izquierda.</li><li>Comprueba la derecha espejada en la vista previa.</li><li>Coloca anclas, alinea, valida y exporta.</li></ol></article>
+          <article><h3>NPC asimétrico de 12 frames</h3><ol><li>Empieza por las nueve poses comunes.</li><li>Duplica mentalmente la base izquierda con Espejo si ayuda.</li><li>Corrige a mano las tres poses derechas.</li><li>Revisa accesorios y luces que cambien de lado.</li><li>Valida la asignación de roles.</li></ol></article>
+          <article><h3>Gráfico estático o de dos frames</h3><ol><li>Elige Entrenador, Pokémon, Icono o Huella.</li><li>Importa una hoja exacta o trabaja frame por frame.</li><li>Reduce la paleta y revisa contornos.</li><li>Valida dimensiones y exporta la hoja.</li></ol></article>
+          <article><h3>Jugador completo</h3><ol><li>Crea el proyecto de Brendan.</li><li>Termina Caminar y fija paleta/anclas.</li><li>Reutiliza índices en las demás pestañas.</li><li>Prepara reflejo y agua sin cambiar índices.</li><li>Recorre las diez pestañas, valida y exporta paquete.</li></ol></article>
+        </div>
+      </section>
+
+      <section id="expansion" class="section">
+        <div class="section__heading"><div class="section__number">17</div><div>
+          <p class="kicker">Compatibilidad, no dependencia</p>
+          <h2>Uso con pokeemerald-expansion</h2>
+          <p>OWCreator es independiente: no abre, modifica ni compila un repositorio de <code>pokeemerald-expansion</code>. Produce imágenes y paletas con tamaños, orden y nombres pensados para incorporarse después.</p>
+        </div></div>
+        <ul class="plain-list">
+          <li>Los NPC usan orden de movimientos conocido y nombres claros al exportar frames individuales.</li>
+          <li>El paquete del jugador crea las rutas de <code>graphics/object_events</code>; puedes fusionarlas con una copia de tu proyecto.</li>
+          <li>La herramienta no agrega entradas C, constantes, gráficos comprimidos ni cambios de build automáticamente.</li>
+          <li>La compatibilidad final depende del fork, sus convenciones y cualquier cambio que tenga tu base.</li>
+        </ul>
+        <div class="notice"><span class="notice__icon">!</span><p>Haz una copia o usa control de versiones antes de fusionar una carpeta exportada sobre tu hackrom.</p></div>
+      </section>
+
+      <section id="compilar" class="section">
+        <div class="section__heading"><div class="section__number">18</div><div>
+          <p class="kicker">Construir el EXE por tu cuenta</p>
+          <h2>Compilar desde el código fuente</h2>
+          <p>El ZIP de la entrega contiene exactamente los archivos necesarios, sin la carpeta <code>build</code>, ejecutables previos ni pruebas generadas.</p>
+        </div></div>
+        <h3>Requisitos</h3>
+        <ul class="plain-list">
+          <li>Windows 11 x64.</li>
+          <li>Python 3.13 de 64 bits.</li>
+          <li>Visual Studio Build Tools con la carga de C++; la detección de Qt usa <code>dumpbin</code> y Nuitka selecciona automáticamente un toolchain compatible.</li>
+          <li>PowerShell 5.1 o posterior.</li>
+        </ul>
+        <h3>Instalación de Python desde PowerShell</h3>
+        <p>Con <code>winget</code> disponible puedes instalar Python y Build Tools así:</p>
+        <pre><code>winget install --id Python.Python.3.13 --exact
+winget install --id Microsoft.VisualStudio.BuildTools --exact `
+  --override "--passive --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"</code></pre>
+        <p>Si <code>winget</code> no existe, instala App Installer desde Microsoft Store o usa los instaladores oficiales. El programa terminado no requiere Python: solo lo necesita quien quiera compilar el código.</p>
+        <h3>Compilación</h3>
+        <ol class="steps">
+          <li><span>1</span><p>Extrae <code>OWCreator-1.0.0-Codigo-Fuente.zip</code> en una carpeta con permisos de escritura.</p></li>
+          <li><span>2</span><p>Abre PowerShell dentro de esa carpeta.</p></li>
+          <li><span>3</span><p>Ejecuta el comando siguiente. El script crea <code>.venv</code>, instala versiones fijadas, ejecuta las pruebas y llama al despliegue oficial de PySide6.</p></li>
+          <li><span>4</span><p>Busca <code>OWCreator.exe</code> y <code>OWCreator-1.0.0-Windows-x64.exe</code> en <code>dist</code>.</p></li>
+        </ol>
+        <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -PackageFinal</code></pre>
+        <p>Para recompilar con más rapidez omitiendo las pruebas:</p>
+        <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -SkipTests</code></pre>
+        <h3>Compilar el instalador</h3>
+        <p>El instalador es opcional y no reemplaza al EXE portable. Incluye desinstalador, accesos directos, la guía sin conexión y asociación seleccionable para archivos <code>.owc</code>.</p>
+        <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\build-installer.ps1</code></pre>
+        <p>Para recompilar primero el programa y después el instalador, añade <code>-BuildApp</code>. Si Inno Setup no está disponible, el script descarga la versión oficial 6.7.3, verifica su SHA-256 y firma digital, y la prepara en <code>build-tools</code>.</p>
+        <h3>Release completo</h3>
+        <p>El proceso reproducible prepara el portable, instalador, código, guía, fuentes LGPL, inventario y sumas SHA-256; después prueba la instalación y desinstalación en una carpeta aislada.</p>
+        <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\build-release.ps1</code></pre>
+        <h3>Pruebas internas</h3>
+        <pre><code>.\dist\OWCreator.exe --self-test
+echo $LASTEXITCODE</code></pre>
+        <p>El resultado esperado es <code>0</code>. Cualquier otro número identifica una comprobación fallida.</p>
+        <h3>Qué compila</h3>
+        <p>La aplicación está escrita en Python 3.13 con PySide6/Qt 6. Nuitka compila el código y reúne Qt, el icono y los recursos Lucide en un único EXE sin consola. El resultado funciona sin instalar Python ni dependencias por separado.</p>
+      </section>
+
+      <section id="auditoria" class="section">
+        <div class="section__heading"><div class="section__number">19</div><div>
+          <p class="kicker">Código disponible</p>
+          <h2>Repositorio público y contenido del código</h2>
+          <p>El código, la Wiki, los reportes y las versiones oficiales se publican en <a href="https://github.com/vlzq/OWCreator">github.com/vlzq/OWCreator</a>. El Release también incluye un ZIP del código exacto para facilitar la auditoría y la compilación sin depender de Git.</p>
+        </div></div>
+        <pre><code>owcreator/model.py    tipos, presets, frames y paletas
+owcreator/ui.py       ventana principal, menús y flujos
+owcreator/widgets.py  lienzo, timeline, previews y recorte
+owcreator/image_io.py PNG, Aseprite, paletas y exportación
+owcreator/project_io.py formato .owc compatible v1–v6
+owcreator/validation.py comprobaciones para GBA
+tests/                pruebas automáticas
+third_party/lucide/   fuente de iconos y avisos legales
+icon.ico              icono del programa
+logo.png              imagen maestra del logotipo
+build.ps1             compilación desde PowerShell
+build-installer.ps1   compilación del instalador de Windows
+build-release.ps1     creación y comprobación del Release completo
+installer.iss         definición de instalación y desinstalación
+pyproject.toml        metadatos y dependencias Python
+pysidedeploy.spec     configuración del EXE one-file
+README.md             resumen técnico
+wiki/                 fuentes de la Wiki pública
+licenses/             textos completos de licencias
+ICON_SPEC.md          notas del sistema de iconos</code></pre>
+        <p>Antes del empaquetado se buscaron nombres personales, rutas locales del equipo, correos, tokens, contraseñas y otras credenciales. El ZIP excluye <code>build</code>, <code>dist</code>, capturas temporales, proyectos de prueba, archivos exportados y diseños antiguos del icono.</p>
+        <h3>Privacidad</h3>
+        <ul class="plain-list">
+          <li>No hay telemetría, anuncios, cuentas de usuario ni actualización automática.</li>
+          <li>No hay funciones de red; el programa trabaja con archivos locales elegidos por el usuario.</li>
+          <li>Los selectores de archivo son los de Windows. OWCreator no envía sus rutas a ningún servidor.</li>
+          <li>Las referencias viven en memoria durante la sesión y no se guardan en el proyecto.</li>
+        </ul>
+      </section>
+
+      <section id="limites" class="section">
+        <div class="section__heading"><div class="section__number">20</div><div>
+          <p class="kicker">Expectativas realistas</p>
+          <h2>Límites conocidos y compatibilidad con Linux</h2>
+        </div></div>
+        <ul class="plain-list">
+          <li>Esta versión no incluye autosave ni recuperación automática.</li>
+          <li>No edita directamente código C, tablas de sprites ni repositorios de hackrom.</li>
+          <li>No comprime gráficos ni reemplaza las herramientas de build de una ROM.</li>
+          <li>La paleta se limita a 16 índices; más colores se reducen y pueden requerir retoques.</li>
+          <li>Las referencias no se conservan al cerrar.</li>
+          <li>La carpeta final incluye un ejecutable portable y un instalador opcional para Windows x64.</li>
+        </ul>
+        <h3>¿Linux?</h3>
+        <p>La nueva base usa PySide6/Qt y el núcleo no depende de Win32, así que una compilación nativa para Linux es viable sin reescribir el editor. Todavía no se distribuye ni se prueba oficialmente un binario Linux: habría que instalar Python 3.13 y PySide6 en Linux, ejecutar las pruebas y generar allí el paquete con Nuitka. El formato <code>.owc</code>, PNG, paletas y 4bpp son independientes del sistema.</p>
+      </section>
+
+      <section id="problemas" class="section">
+        <div class="section__heading"><div class="section__number">21</div><div>
+          <p class="kicker">Cuando algo no sale como esperabas</p>
+          <h2>Solución de problemas</h2>
+        </div></div>
+        <div class="troubleshoot">
+          <article><h3>La imagen se ve azulada o con colores extraños</h3><p>Vuelve a importar el PNG en esta versión. El decodificador normaliza explícitamente a RGBA antes de crear la paleta, evitando intercambiar rojo y azul. Si persiste, exporta el archivo como PNG RGBA desde tu editor y evita perfiles de color inusuales.</p></article>
+          <article><h3>Todo el lienzo se ve verde</h3><p>El proyecto está vacío y muestra el color del índice 0. Activa <strong>Índice 0 transparente</strong> para ver el damero, o edita la casilla 0.</p></article>
+          <article><h3>La importación cambió colores</h3><p>La imagen excedía los 15 colores visibles o debía adaptarse a una paleta ya usada. Importa primero la paleta definitiva o reduce el PNG en Aseprite antes de traerlo.</p></article>
+          <article><h3>No puedo agregar un frame</h3><p>Estás en un preset fijo. Es deliberado: la cantidad forma parte del formato. Usa Objeto de mapa o Personalizado para una secuencia libre.</p></article>
+          <article><h3>La animación salta verticalmente</h3><p>Coloca el ancla en los pies de cada frame y usa <strong>Alinear todos los frames al ancla actual</strong>.</p></article>
+          <article><h3>El selector automático recorta mal</h3><p>Usa una cuadrícula 16×32/32×32 o crea rectángulos manuales. Separa objetos y fondo con espacio claro cuando prepares la hoja.</p></article>
+          <article><h3>El EXE no abre</h3><p>Comprueba que sea Windows 11 x64 y que el archivo no esté bloqueado. Vuelve a extraer el ZIP; no lo ejecutes desde dentro del visor comprimido.</p></article>
+          <article><h3>build.ps1 no puede compilar</h3><p>Comprueba Python 3.13 x64 y la carga <strong>Desarrollo de escritorio con C++</strong> de Visual Studio Build Tools. Borra solo la carpeta <code>.venv</code> si necesitas recrear el entorno.</p></article>
+          <article><h3>winget no se reconoce</h3><p>Instala App Installer desde Microsoft Store o usa los instaladores web de Python y Build Tools. <code>winget</code> no es obligatorio.</p></article>
+          <article><h3>El validador muestra frames duplicados</h3><p>Puede ser legítimo, pero revisa que no hayas olvidado modificar una pose duplicada como base.</p></article>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="section__heading"><div class="section__number">22</div><div>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2>Respuestas rápidas</h2>
+        </div></div>
+        <div class="faq">
+          <details open><summary>¿Necesito instalar OWCreator?</summary><p>No. Puedes usar <code>OWCreator.exe</code> de forma portable. El instalador es una comodidad adicional: crea accesos directos, registra el desinstalador e incluye una asociación opcional para proyectos <code>.owc</code>.</p></details>
+          <details><summary>¿Necesito pokeemerald-expansion para usarlo?</summary><p>No. El editor es independiente. Solo exporta recursos compatibles para que los integres después.</p></details>
+          <details><summary>¿Cuál es la diferencia entre NPC de 9 y 12 frames?</summary><p>El de 9 supone simetría horizontal y previsualiza la derecha volteando la izquierda. El de 12 guarda derecha e izquierda por separado.</p></details>
+          <details><summary>¿Espejo modifica el dibujo?</summary><p>Sí, voltea inmediatamente el frame seleccionado y se puede deshacer. La derecha automática del NPC de 9 solo afecta la vista previa.</p></details>
+          <details><summary>¿Puedo cambiar el color del índice 0?</summary><p>Sí. Selecciona la casilla 0 y usa Editar color seleccionado o doble clic.</p></details>
+          <details><summary>¿El índice 0 deja de ser transparente si lo veo verde?</summary><p>No. La opción solo cambia la visualización durante la edición. En PNG, el índice 0 se exporta con alfa 0.</p></details>
+          <details><summary>¿Puedo usar más de 16 colores?</summary><p>No en un gráfico indexado GBA de este flujo. El programa reserva el índice 0 y admite hasta 15 colores visibles adicionales.</p></details>
+          <details><summary>¿Por qué los colores cambian ligeramente?</summary><p>Game Boy Advance usa 5 bits por canal. OWCreator cuantiza los colores a esa precisión para evitar sorpresas posteriores.</p></details>
+          <details><summary>¿Puedo importar paletas de Aseprite?</summary><p>Sí, en <code>.ase</code> y <code>.aseprite</code>, además de PNG y <code>.pal</code> GBA.</p></details>
+          <details><summary>¿Puedo importar un frame sin cerrar el proyecto?</summary><p>Sí. Usa <kbd>Ctrl</kbd>+<kbd>I</kbd>; solo reemplaza el frame activo y se puede deshacer.</p></details>
+          <details><summary>¿Qué ocurre si importo una hoja exacta?</summary><p>Si coincide con el tamaño total y disposición del preset, se divide automáticamente entre sus frames.</p></details>
+          <details><summary>¿Puedo seleccionar regiones a mano?</summary><p>Sí. El selector ofrece detección de objetos, cuadrículas y rectángulos manuales.</p></details>
+          <details><summary>¿Cuántas imágenes de referencia puedo abrir?</summary><p>No hay un límite fijo. El límite práctico es el espacio de pantalla y la memoria disponible.</p></details>
+          <details><summary>¿Las referencias se guardan en el proyecto?</summary><p>No. Son temporales y no afectan los frames ni la exportación.</p></details>
+          <details><summary>¿Puedo ocultar la barra de frames o la vista previa?</summary><p>Sí. Todas las secciones principales se controlan desde <strong>Ver</strong>.</p></details>
+          <details><summary>¿Qué idiomas tiene?</summary><p>Español, inglés, portugués de Brasil e italiano. Español es el predeterminado.</p></details>
+          <details><summary>¿El proyecto guarda deshacer para la próxima sesión?</summary><p>No. Los frames se guardan, pero el historial de deshacer vive solo durante la sesión actual.</p></details>
+          <details><summary>¿Hay autosave?</summary><p>No en esta versión. Guarda con frecuencia y conserva copias de los <code>.owc</code>.</p></details>
+          <details><summary>¿Qué exportación debo usar normalmente?</summary><p>Hoja completa PNG para un recurso individual; Paquete completo para el jugador; frames separados si tu flujo los necesita por archivo.</p></details>
+          <details><summary>¿El validador arregla los errores?</summary><p>No. Los identifica para que tú decidas cómo corregirlos. Alinear pies sí es una acción separada.</p></details>
+          <details><summary>¿Puedo abrir proyectos antiguos?</summary><p>Sí, el lector v6 conserva compatibilidad con proyectos <code>.owc</code> v1 a v5.</p></details>
+          <details><summary>¿Funciona en Linux?</summary><p>El código Qt es portable y puede compilarse de forma nativa, pero esta versión solo distribuye y prueba el EXE de Windows. Una entrega Linux requiere construir y verificar el paquete en Linux.</p></details>
+          <details><summary>¿Tiene telemetría o necesita Internet?</summary><p>No. Trabaja localmente y no incluye funciones de red.</p></details>
+          <details><summary>¿Dónde está el código fuente?</summary><p>En el repositorio público <a href="https://github.com/vlzq/OWCreator">OWCreator</a> y en <code>OWCreator-1.0.0-Codigo-Fuente.zip</code>, incluido en el Release.</p></details>
+          <details><summary>¿Dónde reporto errores o sugerencias?</summary><p>En <a href="https://github.com/vlzq/OWCreator/issues">GitHub Issues</a>. Usa el formulario correspondiente y no adjuntes ROMs ni datos privados.</p></details>
+          <details><summary>¿Cómo reporto un error útil?</summary><p>Indica la versión, tipo de proyecto, pasos exactos, resultado esperado, resultado obtenido y adjunta un archivo pequeño que lo reproduzca si puedes. No compartas material privado.</p></details>
+        </div>
+      </section>
+
+      <section id="licencias" class="section">
+        <div class="section__heading"><div class="section__number">23</div><div>
+          <p class="kicker">Créditos</p>
+          <h2>Iconos, marcas y avisos</h2>
+          <p>El código y la documentación originales de OWCreator usan WTFPL v2. La interfaz incorpora Lucide Static 1.24.0 bajo ISC/MIT y PySide6/Qt 6.10.3 bajo LGPLv3. El instalador y el paquete portable incluyen <code>THIRD_PARTY_NOTICES.txt</code>, los textos completos de licencia y la oferta de fuentes correspondientes.</p>
+        </div></div>
+        <p>Pokémon y los nombres relacionados pertenecen a sus respectivos titulares. OWCreator es una herramienta independiente para creación de gráficos y no está afiliada, patrocinada ni aprobada por Nintendo, Game Freak, Creatures Inc. o The Pokémon Company.</p>
+        <p>El logotipo de OWCreator fue generado con ayuda de inteligencia artificial y adaptado para el programa.</p>
+        <div class="end-note"><strong>Gracias por probar OWCreator.</strong><br>Si algo se rompe, cuéntalo con pasos concretos. Si algo te ahorra trabajo, también me alegrará saberlo.</div>
+      </section>
+    </main>
+  </div>
+
+  <footer><div class="wrap"><img src="images/ow-creator.png" width="38" height="38" alt=""><p>OWCreator 1.0.0 · Guía completa · Julio de 2026</p><a href="#inicio">Volver arriba</a></div></footer>
+</body>
+</html>
